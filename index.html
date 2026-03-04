@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алексей — Создаю сайты, приложения и AI-агентов для бизнеса</title>
+  <meta name="description" content="Портфолио digital-разработчика. Веб-сайты, мобильные приложения, AI-агенты. 50+ проектов, запуск от 2 недель. Бесплатная консультация.">
+  <meta property="og:title" content="Алексей — Digital-разработчик">
+  <meta property="og:description" content="Сайты, приложения и AI-агенты для бизнеса">
+  <meta property="og:type" content="website">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { min-height: 100vh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    img, svg { display: block; max-width: 100%; }
+    input, textarea, button { font: inherit; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* ===== TOKENS ===== */
+    :root {
+      --bg-primary:    #0a0a0f;
+      --bg-secondary:  #111118;
+      --bg-tertiary:   #1a1a24;
+      --text-primary:  #f0f0f5;
+      --text-secondary:#a0a0b0;
+      --text-muted:    #606070;
+      --accent:        #6366f1;
+      --accent-light:  #818cf8;
+      --accent-glow:   rgba(99,102,241,0.4);
+      --accent-2:      #a855f7;
+      --accent-3:      #22d3ee;
+      --success:       #10b981;
+      --border:        rgba(255,255,255,0.06);
+      --glass-bg:      rgba(255,255,255,0.05);
+      --glass-border:  rgba(255,255,255,0.10);
+      --radius-sm:     8px;
+      --radius-md:     16px;
+      --radius-lg:     24px;
+      --radius-xl:     32px;
+      --space-xs:      0.5rem;
+      --space-sm:      1rem;
+      --space-md:      2rem;
+      --space-lg:      4rem;
+      --space-xl:      8rem;
+      --font-main:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono:     'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    }
+
+    /* ===== BASE ===== */
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 2rem);
+    }
+
+    section {
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      max-width: 600px;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ===== SKIP LINK ===== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      background: var(--accent);
+      color: white;
+      padding: 0.5rem 1rem;
+      z-index: 10000;
+      transition: top 0.3s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ===== FOCUS ===== */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* ===== SCROLL PROGRESS ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      z-index: 10001;
+      width: 0%;
+      transition: none;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar.hidden {
+      transform: translateY(-100%);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .nav-cta:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      z-index: 1001;
+    }
+    .burger span {
+      display: block;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,15,0.98);
+      backdrop-filter: blur(30px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--text-primary); }
+
+    /* Floating CTA mobile */
+    .floating-cta {
+      display: none;
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 998;
+      background: var(--accent);
+      color: white;
+      padding: 14px 32px;
+      border-radius: var(--radius-xl);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 32px var(--accent-glow);
+      transition: background 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .floating-cta { display: block; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(99,102,241,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(34,211,238,0.08) 0%, transparent 50%);
+      background-size: 200% 200%;
+      animation: meshMove 15s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes meshMove {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    /* Hero photo frame */
+    .hero-photo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-xl);
+      z-index: 1;
+      opacity: 0;
+      transform: translateX(40px) scale(0.95);
+      transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    }
+    .hero-photo-frame.visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    .hero-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: calc(var(--radius-xl) + 3px);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      background-size: 300% 300%;
+      animation: borderRotate 4s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes borderRotate {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(to top, rgba(10,10,15,0.3) 0%, transparent 50%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--radius-xl);
+      display: block;
+      position: relative;
+      z-index: 0;
+    }
+    .hero-photo-glow {
+      position: absolute;
+      inset: -60px;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+      z-index: 0;
+      filter: blur(40px);
+      opacity: 0.5;
+      animation: glowPulse 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+    /* Floating decoration dots around photo */
+    .hero-photo-wrapper .float-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    .float-dot:nth-child(2) { width: 8px; height: 8px; top: 10%; right: -15px; animation-delay: 0s; }
+    .float-dot:nth-child(3) { width: 6px; height: 6px; bottom: 20%; right: -20px; animation-delay: 1.5s; background: var(--accent-2); }
+    .float-dot:nth-child(4) { width: 10px; height: 10px; top: 30%; left: -20px; animation-delay: 3s; background: var(--accent-3); }
+    .float-dot:nth-child(5) { width: 5px; height: 5px; bottom: 10%; left: -10px; animation-delay: 4.5s; }
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-photo-wrapper {
+        order: -1;
+        margin-bottom: 1rem;
+      }
+      .hero-photo-frame {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+      .hero-buttons { justify-content: center; }
+      .trust-bar { justify-content: center; }
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 40px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .btn-secondary:hover {
+      background: rgba(99,102,241,0.1);
+      transform: translateY(-2px);
+    }
+    .trust-bar {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .trust-bar span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .trust-bar .num {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    /* Hero entrance animations */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .hero-anim.visible { opacity: 1; transform: translateY(0); }
+    .hero-anim-delay-1 { transition-delay: 0.2s; }
+    .hero-anim-delay-2 { transition-delay: 0.4s; }
+    .hero-anim-delay-3 { transition-delay: 0.6s; }
+
+    /* ===== PROBLEMS ===== */
+    .problems { background: var(--bg-secondary); }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .problem-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.15);
+    }
+    .problem-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(99,102,241,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .problem-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .problems-cta-text {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+    .problems-cta-text span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .problems-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .service-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99,102,241,0.3);
+      box-shadow: 0 20px 60px rgba(99,102,241,0.1);
+    }
+    .service-card.ai-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08), rgba(34,211,238,0.05));
+      border: 1px solid rgba(99,102,241,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card.ai-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      z-index: -1;
+      opacity: 0;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.15; }
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: rgba(99,102,241,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+    .ai-card .service-icon {
+      background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,211,238,0.2));
+      color: var(--accent-3);
+    }
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tag {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .service-metric {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .ai-comparison {
+      margin-top: 1.5rem;
+      overflow-x: auto;
+    }
+    .ai-comparison table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .ai-comparison th,
+    .ai-comparison td {
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-comparison th {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .ai-comparison td:last-child {
+      color: var(--accent-3);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-cta {
+      text-align: center;
+      margin-top: var(--space-md);
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio-filters {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-thumb .placeholder-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+    }
+    .project-thumb .placeholder-icon svg {
+      width: 40px;
+      height: 40px;
+      opacity: 0.5;
+    }
+    .project-info {
+      padding: 1.5rem;
+    }
+    .project-client {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .project-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .project-result {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== PROCESS ===== */
+    .process { background: var(--bg-secondary); }
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+    .process-step {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .process-step:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99,102,241,0.3);
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 auto 1rem;
+    }
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .process-step h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .process-step p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+    .step-time {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .step-badge {
+      display: inline-block;
+      background: rgba(16,185,129,0.1);
+      color: var(--success);
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .process-timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .process-timeline { grid-template-columns: 1fr; }
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .marquee-container {
+      overflow: hidden;
+      margin-bottom: 3rem;
+      padding: 1rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 25s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 600;
+      opacity: 0.4;
+      transition: opacity 0.3s;
+    }
+    .marquee-item:hover { opacity: 1; }
+    .marquee-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .testimonial-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .testimonial-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimonial-text::before {
+      content: '"';
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 0;
+      margin-right: 0.25rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .author-role {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-item .stat-number {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .stat-item .stat-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--bg-secondary); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      position: relative;
+    }
+    .about-photo .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+    }
+    .about-photo .photo-placeholder svg {
+      width: 64px;
+      height: 64px;
+      opacity: 0.3;
+    }
+    .about-text h2 { margin-bottom: 1.5rem; }
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .tech-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .tech-item:hover {
+      border-color: rgba(99,102,241,0.3);
+      transform: translateY(-2px);
+    }
+    .tech-item .tech-name {
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.3s;
+    }
+    .social-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo { max-width: 300px; margin: 0 auto; }
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .pricing-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .pricing-card.popular {
+      border-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 0 60px rgba(99,102,241,0.15);
+    }
+    .pricing-card.popular:hover {
+      transform: scale(1.05) translateY(-8px);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pricing-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .price-period {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .pricing-features {
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pricing-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .pricing-card .pricing-btn {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .pricing-card .pricing-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+    .pricing-card.popular .pricing-btn {
+      background: var(--accent);
+      color: white;
+    }
+    .pricing-card.popular .pricing-btn:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .pricing-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .pricing-card.popular { transform: none; }
+      .pricing-card.popular:hover { transform: translateY(-8px); }
+    }
+
+    /* ===== FAQ ===== */
+    .faq { background: var(--bg-secondary); }
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      color: var(--accent);
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-answer p {
+      color: var(--text-secondary);
+      padding-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .faq-footer {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .faq-footer p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(99,102,241,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 70%, rgba(168,85,247,0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+    .contact .container { position: relative; z-index: 1; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .form-group { position: relative; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 2px 0 var(--accent);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      padding: 16px 32px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 1rem;
+      width: 100%;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .submit-btn:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 40px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .contact-channels h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: color 0.3s;
+    }
+    .channel:hover { color: var(--accent); }
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .guarantees {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .guarantees span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .guarantees .check {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-socials a {
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .footer-socials a:hover { color: var(--accent); }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid white;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      mix-blend-mode: difference;
+      transition: width 0.3s, height 0.3s, margin 0.3s;
+      margin-left: -10px;
+      margin-top: -10px;
+    }
+    .cursor.hover {
+      width: 60px;
+      height: 60px;
+      margin-left: -30px;
+      margin-top: -30px;
+    }
+
+    @media (pointer: coarse) {
+      .cursor { display: none; }
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      z-index: 997;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s, background 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 30px var(--accent-glow);
+      border-color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      .back-to-top { bottom: 5rem; }
+    }
+
+    /* ===== FORM SUCCESS ENHANCED ===== */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 0;
+    }
+    .form-success.active {
+      display: block;
+      animation: successAppear 0.6s ease forwards;
+    }
+    @keyframes successAppear {
+      0% { opacity: 0; transform: scale(0.8); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .success-checkmark {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--success), #34d399);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: checkPop 0.5s ease 0.2s both;
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0) rotate(-45deg); }
+      70% { transform: scale(1.2) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .success-checkmark svg {
+      width: 36px;
+      height: 36px;
+      color: white;
+    }
+    .form-success h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--success);
+    }
+    .form-success p { color: var(--text-secondary); }
+    /* Confetti particles */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg) scale(0); opacity: 0; }
+    }
+
+    /* ===== ANIMATED GRADIENT HEADINGS ===== */
+    h2 {
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-light), var(--accent-3), var(--text-primary));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease-in-out infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* ===== ENHANCED CARD HOVER (glow + tilt) ===== */
+    .problem-card,
+    .service-card,
+    .testimonial-card,
+    .pricing-card,
+    .process-step {
+      transition: transform 0.4s ease, border-color 0.4s, box-shadow 0.4s;
+    }
+    .problem-card:hover,
+    .testimonial-card:hover {
+      box-shadow: 0 15px 40px rgba(99,102,241,0.08), 0 0 0 1px rgba(99,102,241,0.15);
+    }
+
+    /* ===== PARALLAX FLOATING SHAPES ===== */
+    .parallax-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .parallax-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      filter: blur(1px);
+    }
+    .parallax-shape:nth-child(1) {
+      width: 300px; height: 300px;
+      background: var(--accent);
+      top: 10%; left: -5%;
+    }
+    .parallax-shape:nth-child(2) {
+      width: 200px; height: 200px;
+      background: var(--accent-2);
+      top: 60%; right: -3%;
+    }
+    .parallax-shape:nth-child(3) {
+      width: 150px; height: 150px;
+      background: var(--accent-3);
+      bottom: 5%; left: 30%;
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .hero-anim { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">alexdev.</a>
+      <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Проекты</a>
+        <a href="#process">Процесс</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contact" class="nav-cta">Обсудить проект</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Услуги</a>
+    <a href="#portfolio">Проекты</a>
+    <a href="#process">Процесс</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакт</a>
+  </div>
+
+  <!-- Floating CTA -->
+  <a href="#contact" class="floating-cta">Обсудить проект</a>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <!-- Parallax floating shapes -->
+      <div class="parallax-shapes" id="parallaxShapes">
+        <div class="parallax-shape"></div>
+        <div class="parallax-shape"></div>
+        <div class="parallax-shape"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-anim">
+            Создаю сайты, приложения<br>и <span class="gradient-text">AI&#8209;агентов</span>
+          </h1>
+          <p class="hero-sub hero-anim hero-anim-delay-1">
+            Помогаю бизнесу автоматизировать процессы, привлекать клиентов
+            и зарабатывать больше — от идеи до запуска за 2-8 недель
+          </p>
+          <div class="hero-buttons hero-anim hero-anim-delay-2">
+            <a href="#contact" class="btn-primary magnetic">Обсудить проект →</a>
+            <a href="#portfolio" class="btn-secondary magnetic">Смотреть проекты</a>
+          </div>
+          <div class="trust-bar hero-anim hero-anim-delay-3">
+            <span><span class="num">50+</span> проектов</span>
+            <span><span class="num">30+</span> клиентов</span>
+            <span><span class="num">5</span> лет в разработке</span>
+          </div>
+        </div>
+        <!-- Hero Photo -->
+        <div class="hero-photo-wrapper">
+          <div class="hero-photo-glow"></div>
+          <div class="hero-photo-frame" id="heroPhoto">
+            <img src="12890180.png" alt="Фото специалиста">
+          </div>
+          <span class="float-dot"></span>
+          <span class="float-dot"></span>
+          <span class="float-dot"></span>
+          <span class="float-dot"></span>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEMS ===== -->
+    <section class="problems" id="problems">
+      <div class="container">
+        <h2 class="reveal">Знакомо?</h2>
+        <div class="problems-grid">
+          <div class="problem-card reveal reveal-delay-1">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <p>Сайт есть, но заявок нет. Выглядит устаревшим, грузится медленно, конкуренты обходят в поиске.</p>
+          </div>
+          <div class="problem-card reveal reveal-delay-2">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <p>Нужно приложение, но непонятно с чего начать. Боитесь потратить бюджет и получить не то.</p>
+          </div>
+          <div class="problem-card reveal reveal-delay-3">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            </div>
+            <p>Все говорят про AI, но как это применить в вашем бизнесе — неясно. Конкуренты уже автоматизируют.</p>
+          </div>
+          <div class="problem-card reveal reveal-delay-4">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <p>Прошлый подрядчик сорвал сроки, пропал, или сделал не то, что обещал.</p>
+          </div>
+        </div>
+        <p class="problems-cta-text reveal">Я решаю именно эти задачи. <span>Вот как ↓</span></p>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="reveal">Что я создаю</h2>
+        <p class="section-subtitle reveal">Три направления — один ответственный. Вам не нужны три подрядчика.</p>
+        <div class="services-grid">
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Сайты, которые продают</h3>
+            <p>Не просто красивые страницы, а инструменты привлечения клиентов. Быстрая загрузка, адаптивность, SEO из коробки.</p>
+            <div class="service-tags">
+              <span class="tag">Лендинги</span>
+              <span class="tag">Корпоративные сайты</span>
+              <span class="tag">Интернет-магазины</span>
+              <span class="tag">Веб-приложения</span>
+            </div>
+            <div class="service-metric">Конверсия от 5%</div>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <h3>Приложения, которые не удаляют</h3>
+            <p>Кроссплатформенная разработка для iOS и Android. Один код — два магазина. Нативный опыт использования.</p>
+            <div class="service-tags">
+              <span class="tag">iOS</span>
+              <span class="tag">Android</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Flutter</span>
+            </div>
+            <div class="service-metric">Запуск от 4 недель</div>
+          </div>
+          <div class="service-card ai-card reveal reveal-delay-3">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></svg>
+            </div>
+            <h3>AI-агенты — ваш цифровой сотрудник 24/7</h3>
+            <p>Интеллектуальные помощники, которые отвечают клиентам, обрабатывают заявки, анализируют данные. Не просто чат-бот — полноценный сотрудник, который учится и адаптируется.</p>
+            <div class="service-tags">
+              <span class="tag">Чат-боты</span>
+              <span class="tag">AI-ассистенты</span>
+              <span class="tag">Автоматизация</span>
+              <span class="tag">Интеграция с CRM</span>
+            </div>
+            <div class="service-metric">Экономия от 100 000 руб/мес на операторах</div>
+            <div class="ai-comparison">
+              <table>
+                <thead>
+                  <tr><th></th><th>Без AI</th><th>С AI-агентом</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ответ клиенту</td><td>15 мин</td><td>30 секунд</td></tr>
+                  <tr><td>Режим работы</td><td>8 часов</td><td>24/7</td></tr>
+                  <tr><td>Стоимость/мес</td><td>от 150 000 руб</td><td>от 15 000 руб</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta reveal">
+          <a href="#contact" class="btn-primary magnetic">Рассчитать стоимость проекта →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <h2 class="reveal">Проекты, которые приносят результат</h2>
+        <p class="section-subtitle reveal">Каждый кейс — решённая бизнес-задача с измеримым результатом</p>
+        <div class="portfolio-filters reveal">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="site">Сайты</button>
+          <button class="filter-btn" data-filter="app">Приложения</button>
+          <button class="filter-btn" data-filter="ai">AI-агенты</button>
+        </div>
+        <div class="portfolio-grid">
+          <div class="project-card reveal reveal-delay-1" data-category="site">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Интернет-магазин электроники</div>
+              <h3>Редизайн e-commerce платформы</h3>
+              <p class="project-desc">Полная переработка UX/UI и оптимизация воронки продаж</p>
+              <div class="project-result">+180% конверсия</div>
+              <div class="service-tags">
+                <span class="tag">React</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">Stripe</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card reveal reveal-delay-2" data-category="ai">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Сеть фитнес-клубов</div>
+              <h3>AI-бот для записи и консультаций</h3>
+              <p class="project-desc">Автоматизация записи на тренировки и ответы на типовые вопросы 24/7</p>
+              <div class="project-result">-70% нагрузки на поддержку</div>
+              <div class="service-tags">
+                <span class="tag">OpenAI</span>
+                <span class="tag">Python</span>
+                <span class="tag">Telegram Bot</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card reveal reveal-delay-3" data-category="app">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Доставка еды</div>
+              <h3>Мобильное приложение для заказов</h3>
+              <p class="project-desc">Кроссплатформенное приложение с отслеживанием и push-уведомлениями</p>
+              <div class="project-result">50K+ пользователей</div>
+              <div class="service-tags">
+                <span class="tag">React Native</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Firebase</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card reveal reveal-delay-4" data-category="site">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Юридическая фирма</div>
+              <h3>Корпоративный сайт с CRM</h3>
+              <p class="project-desc">Многостраничный сайт с блогом, онлайн-записью и интеграцией с CRM</p>
+              <div class="project-result">+250% заявок</div>
+              <div class="service-tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Tailwind</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card reveal" data-category="ai">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Медицинская клиника</div>
+              <h3>AI-ассистент для обработки заявок</h3>
+              <p class="project-desc">Бот для квалификации лидов, записи пациентов и рассылки напоминаний</p>
+              <div class="project-result">Экономия 200К руб/мес</div>
+              <div class="service-tags">
+                <span class="tag">Claude API</span>
+                <span class="tag">LangChain</span>
+                <span class="tag">RAG</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card reveal" data-category="app">
+            <div class="project-thumb">
+              <div class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Скриншот проекта</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-client">Стартап EdTech</div>
+              <h3>Платформа онлайн-обучения</h3>
+              <p class="project-desc">Веб-приложение с видеокурсами, тестами и прогрессом обучения</p>
+              <div class="project-result">15K студентов</div>
+              <div class="service-tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">React</span>
+                <span class="tag">AWS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta reveal" style="margin-top: 2rem;">
+          <a href="#contact" class="btn-primary magnetic">Хочу такой же результат →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="process" id="process">
+      <div class="container">
+        <h2 class="reveal">Как мы будем работать</h2>
+        <p class="section-subtitle reveal">От первого звонка до запуска — прозрачный процесс на каждом этапе</p>
+        <div class="process-timeline">
+          <div class="process-step reveal reveal-delay-1">
+            <div class="step-number">1</div>
+            <h3>Бриф и аналитика</h3>
+            <p>Бесплатная консультация 30 минут. Разбираемся в задаче, целях, аудитории. Вы получаете предварительную оценку.</p>
+            <div class="step-time">1-2 дня</div>
+            <div class="step-badge">БЕСПЛАТНО</div>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="step-number">2</div>
+            <h3>Прототип и структура</h3>
+            <p>Создаю прототип — вы видите будущий продукт до начала разработки. Согласовываем структуру и логику.</p>
+            <div class="step-time">3-5 дней</div>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="step-number">3</div>
+            <h3>Дизайн</h3>
+            <p>UI/UX дизайн с учётом вашего бренда. 2 раунда правок включены. Вы утверждаете каждый экран.</p>
+            <div class="step-time">5-7 дней</div>
+          </div>
+          <div class="process-step reveal reveal-delay-4">
+            <div class="step-number">4</div>
+            <h3>Разработка</h3>
+            <p>Чистый код, адаптивная вёрстка, интеграции. Промежуточные демо каждую неделю — вы всегда в курсе.</p>
+            <div class="step-time">1-4 недели</div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">5</div>
+            <h3>Тестирование</h3>
+            <p>Проверка на всех устройствах и браузерах. Нагрузочное тестирование. Вы получаете баг-фри продукт.</p>
+            <div class="step-time">2-3 дня</div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">6</div>
+            <h3>Запуск и поддержка</h3>
+            <p>Деплой, настройка аналитики, обучение вашей команды. 30 дней бесплатной поддержки после запуска.</p>
+            <div class="step-time">1 день + 30 дней</div>
+            <div class="step-badge">ГАРАНТИЯ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="reveal">Что говорят клиенты</h2>
+
+        <!-- Marquee -->
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <div class="marquee-item"><span class="dot"></span>ТехноСтарт</div>
+            <div class="marquee-item"><span class="dot"></span>ShopMaster</div>
+            <div class="marquee-item"><span class="dot"></span>FitLife</div>
+            <div class="marquee-item"><span class="dot"></span>MedClinic</div>
+            <div class="marquee-item"><span class="dot"></span>EduPlatform</div>
+            <div class="marquee-item"><span class="dot"></span>FinTech Pro</div>
+            <div class="marquee-item"><span class="dot"></span>AutoDeal</div>
+            <div class="marquee-item"><span class="dot"></span>FoodDelivery</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-item"><span class="dot"></span>ТехноСтарт</div>
+            <div class="marquee-item"><span class="dot"></span>ShopMaster</div>
+            <div class="marquee-item"><span class="dot"></span>FitLife</div>
+            <div class="marquee-item"><span class="dot"></span>MedClinic</div>
+            <div class="marquee-item"><span class="dot"></span>EduPlatform</div>
+            <div class="marquee-item"><span class="dot"></span>FinTech Pro</div>
+            <div class="marquee-item"><span class="dot"></span>AutoDeal</div>
+            <div class="marquee-item"><span class="dot"></span>FoodDelivery</div>
+          </div>
+        </div>
+
+        <!-- Testimonial cards -->
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal reveal-delay-1">
+            <p class="testimonial-text">Алексей сделал нам не просто сайт, а машину по генерации заявок. За первый месяц после запуска получили 150+ лидов — в 3 раза больше, чем с прошлым сайтом.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">МИ</div>
+              <div>
+                <div class="author-name">Мария Иванова</div>
+                <div class="author-role">CEO, ТехноСтарт</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal reveal-delay-2">
+            <p class="testimonial-text">AI-агент для поддержки окупился за 3 недели. 70% обращений обрабатываются автоматически, клиенты довольны скоростью ответа.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">ДК</div>
+              <div>
+                <div class="author-name">Дмитрий Козлов</div>
+                <div class="author-role">Основатель, ShopMaster</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal reveal-delay-3">
+            <p class="testimonial-text">Наконец-то подрядчик, который соблюдает сроки и объясняет человеческим языком. Приложение запустили точно в срок, пользователи в восторге.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">АС</div>
+              <div>
+                <div class="author-name">Анна Смирнова</div>
+                <div class="author-role">Product Manager, FitLife</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">проектов завершено</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="30">0</div>
+            <div class="stat-label">довольных клиентов</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="98" data-suffix="%">0</div>
+            <div class="stat-label">клиентов возвращаются</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="4.9" data-decimal="true">0</div>
+            <div class="stat-label">средняя оценка</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo reveal">
+            <img src="12890180.png" alt="Фото специалиста" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);">
+          </div>
+          <div class="about-text">
+            <h2 class="reveal">Кто стоит за этим всем</h2>
+            <p class="reveal">Привет! Я Алексей — разработчик с 5+ годами опыта в создании digital-продуктов.</p>
+            <p class="reveal">Начинал с простых лендингов, сейчас строю полноценные веб-приложения и AI-системы для бизнеса. Каждый проект начинаю с вопроса «Какую задачу мы решаем?» — а не с выбора технологий.</p>
+            <p class="reveal">Верю, что технологии должны зарабатывать деньги для бизнеса, а не просто впечатлять разработчиков.</p>
+            <div class="tech-grid reveal">
+              <div class="tech-item">React</div>
+              <div class="tech-item">Next.js</div>
+              <div class="tech-item">TypeScript</div>
+              <div class="tech-item">Tailwind</div>
+              <div class="tech-item">Node.js</div>
+              <div class="tech-item">Python</div>
+              <div class="tech-item">PostgreSQL</div>
+              <div class="tech-item">OpenAI</div>
+              <div class="tech-item">Docker</div>
+              <div class="tech-item">Figma</div>
+              <div class="tech-item">Git</div>
+              <div class="tech-item">Vercel</div>
+            </div>
+            <div class="social-links reveal">
+              <a href="#" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="#" aria-label="Telegram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <h2 class="reveal" style="text-align:center;">Форматы работы</h2>
+        <p class="section-subtitle reveal" style="text-align:center;margin-left:auto;margin-right:auto;">
+          Точная стоимость — после бесплатной консультации. Вот ориентиры, чтобы вы понимали порядок цифр.
+        </p>
+        <div class="pricing-grid">
+          <div class="pricing-card reveal reveal-delay-1">
+            <h3>Лендинг</h3>
+            <div class="price">от 80 000 руб</div>
+            <div class="price-period">2-3 недели</div>
+            <ul class="pricing-features">
+              <li>Одностраничный сайт до 10 экранов</li>
+              <li>Адаптивный дизайн (mobile-first)</li>
+              <li>Базовая SEO-оптимизация</li>
+              <li>Подключение аналитики</li>
+              <li>1 раунд правок</li>
+              <li>14 дней поддержки</li>
+            </ul>
+            <a href="#contact" class="pricing-btn magnetic">Выбрать</a>
+          </div>
+          <div class="pricing-card popular reveal reveal-delay-2">
+            <div class="popular-badge">Популярный</div>
+            <h3>Бизнес</h3>
+            <div class="price">от 200 000 руб</div>
+            <div class="price-period">4-8 недель</div>
+            <ul class="pricing-features">
+              <li>Многостраничный сайт или веб-приложение</li>
+              <li>UI/UX дизайн с прототипом</li>
+              <li>Интеграции: CRM, платежи, API</li>
+              <li>SEO + Open Graph + Schema.org</li>
+              <li>2 раунда правок</li>
+              <li>30 дней поддержки</li>
+              <li>Обучение вашей команды</li>
+            </ul>
+            <a href="#contact" class="pricing-btn magnetic">Выбрать</a>
+          </div>
+          <div class="pricing-card reveal reveal-delay-3">
+            <h3>Премиум</h3>
+            <div class="price">от 500 000 руб</div>
+            <div class="price-period">8-16 недель</div>
+            <ul class="pricing-features">
+              <li>Веб-приложение + мобильное приложение</li>
+              <li>AI-агент / чат-бот / автоматизация</li>
+              <li>Полный цикл: аналитика → дизайн → разработка → запуск</li>
+              <li>Интеграция с любыми сервисами</li>
+              <li>Правки до утверждения</li>
+              <li>90 дней поддержки + приоритетная связь</li>
+            </ul>
+            <a href="#contact" class="pricing-btn magnetic">Выбрать</a>
+          </div>
+        </div>
+        <p class="pricing-note reveal">
+          Все пакеты включают бесплатную консультацию.<br>
+          Индивидуальный расчёт — после обсуждения вашей задачи.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2 class="reveal" style="text-align:center;">Частые вопросы</h2>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Сколько времени займёт разработка?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>Лендинг — 2-3 недели. Веб-приложение — 4-8 недель. Комплексный проект с AI — 8-16 недель. Точные сроки обсудим на бесплатной консультации после понимания задачи.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Сколько стоит? Почему такой разброс?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>Стоимость зависит от сложности: количество страниц, интеграции, AI-функционал. Лендинг — от 80 000 руб, веб-приложение — от 200 000, комплекс с AI — от 500 000. На консультации дам точную оценку вашего проекта.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Что если результат мне не понравится?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>На каждом этапе вы видите промежуточный результат и можете вносить правки. Я не пропадаю на месяц — вы участвуете в процессе. В пакеты включены раунды правок. Я работаю до вашего «Да, это то, что нужно».</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Что такое AI-агент и зачем он моему бизнесу?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>AI-агент — это интеллектуальная программа, которая выполняет задачи за человека: отвечает клиентам, обрабатывает заявки, анализирует данные. Работает 24/7, не устаёт, мгновенно отвечает. Типичная экономия — от 100 000 руб/мес на операторах.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Работаете ли вы удалённо?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>Да, 100% проектов веду удалённо. Общаемся в Telegram, созваниваемся в Zoom/Google Meet. Промежуточные результаты показываю каждую неделю.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Какие гарантии?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>30 дней бесплатной поддержки после запуска (до 90 дней в Премиум). Исправление багов бесплатно. Код принадлежит вам полностью. NDA по запросу.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Можно вносить изменения в процессе?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>Конечно. Для этого и существует этапность с согласованиями. Крупные изменения в скоупе обсуждаем отдельно, мелкие правки — всегда включены.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Что мне нужно подготовить?
+              <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer"><p>Ничего специального. На консультации я задам правильные вопросы и помогу сформулировать задачу. Если есть бренд-бук, тексты или примеры понравившихся сайтов — здорово, но не обязательно.</p></div>
+          </div>
+        </div>
+        <div class="faq-footer reveal">
+          <p>Не нашли ответ? Напишите мне — отвечу в течение 2 часов.</p>
+          <a href="#" class="btn-secondary magnetic">Написать в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="reveal" style="text-align:center;">Давайте обсудим ваш проект</h2>
+        <p class="section-subtitle reveal" style="text-align:center;margin-left:auto;margin-right:auto;">
+          Бесплатная консультация 30 минут. Отвечу в течение 2 часов. Это ни к чему не обязывает.
+        </p>
+        <div class="contact-grid">
+          <div>
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <input type="text" name="name" placeholder="Как вас зовут?" required>
+              </div>
+              <div class="form-group">
+                <input type="text" name="contact" placeholder="Telegram, WhatsApp или email" required>
+              </div>
+              <div class="form-group">
+                <textarea name="message" placeholder="Расскажите коротко о задаче" rows="3"></textarea>
+              </div>
+              <button type="submit" class="submit-btn magnetic">Отправить заявку</button>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="success-checkmark">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>Спасибо!</h3>
+              <p>Ваша заявка получена. Отвечу в течение 2 часов.</p>
+            </div>
+          </div>
+          <div class="contact-channels">
+            <h3>Или напишите напрямую:</h3>
+            <a href="#" class="channel">
+              <div class="channel-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </div>
+              @username
+            </a>
+            <a href="#" class="channel">
+              <div class="channel-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              +7 (XXX) XXX-XX-XX
+            </a>
+            <a href="#" class="channel">
+              <div class="channel-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              hello@domain.com
+            </a>
+            <div class="guarantees">
+              <span><span class="check">✓</span> Бесплатная консультация 30 минут</span>
+              <span><span class="check">✓</span> Отвечу в течение 2 часов</span>
+              <span><span class="check">✓</span> NDA по запросу</span>
+              <span><span class="check">✓</span> Ваши данные в безопасности</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Confetti container for form success -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span class="footer-logo">alexdev.</span>
+        <div class="footer-links">
+          <a href="#services">Услуги</a>
+          <a href="#portfolio">Проекты</a>
+          <a href="#process">Процесс</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contact">Контакт</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 alexdev. Все права защищены.</span>
+        <div class="footer-socials">
+          <a href="#" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Telegram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </a>
+          <a href="#" aria-label="Behance">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Scroll Reveal =====
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // Hero entrance
+      setTimeout(() => {
+        document.querySelectorAll('.hero-anim').forEach(el => el.classList.add('visible'));
+      }, 200);
+
+      // ===== Navbar =====
+      const navbar = document.getElementById('navbar');
+      let lastScroll = 0;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const currentScroll = window.scrollY;
+            navbar.classList.toggle('scrolled', currentScroll > 50);
+            if (currentScroll > lastScroll && currentScroll > 200) {
+              navbar.classList.add('hidden');
+            } else {
+              navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // Active section in nav
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+              link.classList.toggle('active',
+                link.getAttribute('href') === '#' + entry.target.id
+              );
+            });
+          }
+        });
+      }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+
+      sections.forEach(s => sectionObserver.observe(s));
+
+      // ===== Burger Menu =====
+      const burger = document.getElementById('burger');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        const expanded = burger.classList.contains('active');
+        burger.setAttribute('aria-expanded', expanded);
+        document.body.style.overflow = expanded ? 'hidden' : '';
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          burger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // ===== Scroll Progress =====
+      const scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        scrollProgress.style.width = pct + '%';
+      });
+
+      // ===== Portfolio Filters =====
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          projectCards.forEach(card => {
+            const cat = card.dataset.category;
+            if (filter === 'all' || cat === filter) {
+              card.style.display = '';
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(20px)';
+              setTimeout(() => {
+                card.style.transition = 'opacity 0.4s, transform 0.4s';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, 50);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(20px)';
+              setTimeout(() => { card.style.display = 'none'; }, 400);
+            }
+          });
+        });
+      });
+
+      // ===== FAQ Accordion =====
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const wasActive = item.classList.contains('active');
+
+          // Close all
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('active');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+
+          // Open clicked (if wasn't active)
+          if (!wasActive) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // ===== Count-up Stats =====
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || '+';
+            const isDecimal = el.dataset.decimal === 'true';
+            const duration = 2000;
+            const start = performance.now();
+
+            function update(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+              const current = target * eased;
+
+              if (isDecimal) {
+                el.textContent = current.toFixed(1) + (progress >= 1 ? '/5' : '');
+              } else {
+                el.textContent = Math.floor(current) + (progress >= 1 ? suffix : '');
+              }
+
+              if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      statNumbers.forEach(el => counterObserver.observe(el));
+
+      // ===== Hero Photo Animation =====
+      const heroPhoto = document.getElementById('heroPhoto');
+      if (heroPhoto) {
+        setTimeout(() => heroPhoto.classList.add('visible'), 600);
+      }
+
+      // ===== Contact Form with Confetti =====
+      const form = document.getElementById('contactForm');
+      const formSuccess = document.getElementById('formSuccess');
+
+      function createConfetti() {
+        const container = document.getElementById('confettiContainer');
+        const colors = ['#6366f1', '#a855f7', '#22d3ee', '#10b981', '#f59e0b', '#ef4444'];
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = Math.random() * 10 + 5 + 'px';
+          confetti.style.height = Math.random() * 10 + 5 + 'px';
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+          container.appendChild(confetti);
+        }
+        setTimeout(() => { container.innerHTML = ''; }, 4000);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.submit-btn');
+        btn.textContent = 'Отправляю...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          form.style.display = 'none';
+          formSuccess.classList.add('active');
+          createConfetti();
+        }, 1500);
+      });
+
+      // ===== Back to Top =====
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 600);
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ===== Parallax Effect =====
+      const parallaxShapes = document.getElementById('parallaxShapes');
+      if (parallaxShapes && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('scroll', () => {
+          const scrolled = window.scrollY;
+          const shapes = parallaxShapes.querySelectorAll('.parallax-shape');
+          shapes[0].style.transform = `translate(${scrolled * 0.03}px, ${scrolled * 0.05}px)`;
+          shapes[1].style.transform = `translate(${-scrolled * 0.04}px, ${scrolled * 0.02}px)`;
+          shapes[2].style.transform = `translate(${scrolled * 0.02}px, ${-scrolled * 0.03}px)`;
+        });
+      }
+
+      // ===== Custom Cursor (desktop only) =====
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+          cursorX += (mouseX - cursorX) * 0.15;
+          cursorY += (mouseY - cursorY) * 0.15;
+          cursor.style.left = cursorX + 'px';
+          cursor.style.top = cursorY + 'px';
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        const hoverTargets = 'a, button, .project-card, .service-card, .pricing-card';
+        document.querySelectorAll(hoverTargets).forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+      }
+
+      // ===== Magnetic Buttons =====
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      // ===== Tilt Effect on Cards (desktop) =====
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.project-card, .service-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.02)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
